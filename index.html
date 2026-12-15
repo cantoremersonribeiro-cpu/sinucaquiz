@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz: How well do you control the cue ball?</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ouro:#D6AC5A;--esc:#0B0D10;--esc2:#12151A;--esc3:#1B2027;--cr:#F2EDE3;--cz:#A9A296;--ok:#6CC4A1;--bad:#E2624B;--line:#2A2F37}
+html,body{max-width:100%;overflow-x:hidden}
+body{background:var(--esc);color:var(--cr);font-family:'Trebuchet MS',Verdana,Arial,sans-serif;font-size:19px;line-height:1.5;min-height:100vh;
+background-image:radial-gradient(circle at 50% -10%,rgba(214,172,90,.12),transparent 45%)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.bar{flex:1;height:10px;background:var(--esc3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E8C376,#B88A33);transition:width .35s}
+.cnt{font-size:14px;color:var(--cz);min-width:44px;text-align:right}
+.tag{display:inline-block;font-family:'Courier New',monospace;font-size:13px;letter-spacing:.2em;color:var(--ouro);font-weight:700;border:1px solid #5a4a2a;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.1;font-weight:800;margin-bottom:14px}
+h2{font-size:clamp(23px,6vw,30px);line-height:1.2;font-weight:800;margin-bottom:18px}
+h3{font-size:18px;margin:0 0 8px;color:var(--ouro)}
+p{color:#D8D2C6;margin-bottom:14px}
+.mut{color:var(--cz);font-size:15px}
+.card{background:var(--esc2);border:1px solid var(--line);border-radius:14px;padding:18px 18px}
+.opt{display:block;width:100%;text-align:left;background:var(--esc3);color:var(--cr);border:2px solid #3a3f48;border-radius:12px;padding:15px 17px;font:inherit;margin-bottom:11px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--ouro)}
+.opt.sel{background:#3a2f17;border-color:var(--ouro)}
+.opt.ok{background:#16382C;border-color:var(--ok)}
+.opt.no{background:#3F1F1A;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.btn{display:block;width:100%;text-align:center;background:linear-gradient(180deg,#EBC87E,#C49A45);color:#1A1204;font:inherit;font-size:21px;font-weight:800;padding:18px 24px;border:0;border-radius:10px;text-decoration:none;cursor:pointer;box-shadow:0 14px 34px rgba(214,172,90,.28);margin-top:10px}
+.btn small{display:block;font-size:14px;font-weight:700;color:#4a3a14}
+.fb{border-radius:12px;padding:15px 17px;margin:6px 0 14px;border:1px solid}
+.fb.ok{background:#112a22;border-color:var(--ok)}
+.fb.no{background:#2e1815;border-color:var(--bad)}
+.fb b{display:block;font-size:20px;margin-bottom:4px}
+.hide{display:none}
+.vid{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:4px 0 14px;background:#000;line-height:0}
+.vid canvas{width:100%;height:auto;display:block}
+.vid .rp{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border:1px solid #555;border-radius:8px;font:13px 'Trebuchet MS',sans-serif;padding:6px 10px;cursor:pointer;line-height:1}
+.do ol{margin:0 0 0 22px;color:#D8D2C6}
+.do li{margin-bottom:6px}
+.score{font-size:56px;font-weight:800;color:var(--ouro);line-height:1}
+.ul{list-style:none;text-align:left;margin:10px 0 6px}
+.ul li{padding:6px 0 6px 28px;position:relative;color:#D8D2C6}
+.ul li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.c{text-align:center}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1163982646561576');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1163982646561576&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top hide" id="top"><div class="bar"><i id="barI"></i></div><div class="cnt" id="cnt">1/8</div></div>
+
+<section id="s-start">
+  <div class="c"><span class="tag">QUIZ · 2 MINUTES</span></div>
+  <h1>How well do you control the cue ball?</h1>
+  <p>8 quick questions. After each answer you see a short animation of what really happens on the table, and what to do about it. No side spin, no physics formulas.</p>
+  <button class="btn" id="go">Start the quiz<small>Tap here · it's free</small></button>
+</section>
+
+<section id="s-q" class="hide">
+  <h2 id="qt"></h2>
+  <div id="opts"></div>
+  <div id="after" class="hide">
+    <div id="fb" class="fb"></div>
+    <div id="vidbox" class="vid hide"><canvas id="cv" width="720" height="880"></canvas><button class="rp" id="rp">Replay</button></div>
+    <div id="do" class="card do hide"><h3>What to do</h3><ol id="dol"></ol></div>
+    <button class="btn" id="next">Next</button>
+  </div>
+</section>
+
+<section id="s-end" class="hide">
+  <div class="c">
+    <span class="tag">YOUR RESULT</span>
+    <div class="score" id="sc"></div>
+    <p class="mut" style="margin-top:6px">correct answers</p>
+  </div>
+  <h2 id="et" style="margin-top:14px"></h2>
+  <p id="eb"></p>
+  <h2 style="margin-top:24px">The Cue Ball Map</h2>
+  <ul class="ul">
+    <li>The 4 center-ball hits: stop, stun, follow and draw</li>
+    <li>The 2 angle rules: where the cue ball goes on a cut</li>
+    <li>The 3-point aim rule, with the ghost ball</li>
+    <li>Why your draw fails, and the fix for each cause</li>
+    <li>A table card to print or keep open on your phone</li>
+    <li>No side spin needed</li>
+  </ul>
+  <a class="btn" id="cta" href="https://pay.hotmart.com/L108975296J?off=sqnu825x&checkoutMode=10">Get The Cue Ball Map<small>One-time $9 · 7-day guarantee</small></a>
+  <p class="mut c" style="margin-top:14px">Secure checkout by Hotmart.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  /* ======== animações (mesa vista de cima) ======== */
+  var W=360,H=440,R=11;
+  var V=function(x,y){return{x:x,y:y}},add=function(a,b){return V(a.x+b.x,a.y+b.y)},mul=function(a,k){return V(a.x*k,a.y*k)};
+  var nrm=function(a){var l=Math.hypot(a.x,a.y);return V(a.x/l,a.y/l)};
+  var rot=function(a,deg){var r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return V(a.x*c-a.y*s,a.x*s+a.y*c)};
+  var eo=function(u){u=Math.min(1,Math.max(0,u));return 1-(1-u)*(1-u)};
+  var ei=function(u){u=Math.min(1,Math.max(0,u));return Math.pow(u,1.4)};
+  var P=V(318,42),O=V(238,134);
+
+  function geom(angle){
+    var d=nrm(V(P.x-O.x,P.y-O.y)),G=add(O,mul(d,-2*R));
+    var v=angle?rot(d,angle):d,C0=add(G,mul(v,-170));
+    var p=V(-d.y,d.x);if(p.x*v.x+p.y*v.y<0)p=mul(p,-1);
+    return{d:d,G:G,v:v,C0:C0,t:p};
+  }
+  function quad(a,b,c,u){var m=1-u;return V(m*m*a.x+2*m*u*b.x+u*u*c.x,m*m*a.y+2*m*u*b.y+u*u*c.y)}
+
+  // key -> cenário
+  var SC={
+    stop:{ang:0,cap:'STOP · the cue ball freezes',tip:-.25,cue2:function(g,u){return g.G}},
+    follow:{ang:0,cap:'FOLLOW · rolls on after the ball',tip:.5,cue2:function(g,u){return add(g.G,mul(g.d,55*u))}},
+    draw:{ang:0,cap:'DRAW · comes back toward you',tip:-.55,cue2:function(g,u){return add(g.G,mul(g.d,-95*u))}},
+    stun:{ang:35,cap:'STUN · leaves at 90° to the object ball',tip:-.25,tangent:true,cue2:function(g,u){return add(g.G,mul(g.t,105*u))}},
+    followcut:{ang:35,cap:'FOLLOW on a cut · starts at 90°, bends forward',tip:.5,tangent:true,
+      cue2:function(g,u){return quad(g.G,add(g.G,mul(g.t,75)),add(add(g.G,mul(g.t,40)),mul(g.v,60)),u)}},
+    drawcut:{ang:35,cap:'DRAW on a cut · starts at 90°, bends back',tip:-.55,tangent:true,
+      cue2:function(g,u){return quad(g.G,add(g.G,mul(g.t,60)),add(add(g.G,mul(g.t,55)),mul(g.v,-75)),u)}},
+    ghost:{ang:35,cap:'Aim at the ghost ball, not at the ball',tip:-.25,ghost:true,t0:1.7,cue2:function(g,u){return add(g.G,mul(g.t,105*u))}},
+    face:{face:true}
+  };
+
+  var cv,ctx,raf=null,cur=null,t0w=0;
+  function setup(){cv=document.getElementById('cv');ctx=cv.getContext('2d');ctx.setTransform(2,0,0,2,0,0)}
+
+  function table(){
+    ctx.fillStyle='#2a1d12';ctx.fillRect(0,0,W,H);
+    var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1f5f96');g.addColorStop(1,'#184c78');
+    ctx.fillStyle=g;ctx.fillRect(22,22,W-44,H-44);
+    ctx.fillStyle='rgba(214,172,90,.9)';
+    for(var i=1;i<4;i++){[11,W-11].forEach(function(x){ctx.beginPath();ctx.arc(x,22+(H-44)*i/4,2.4,0,7);ctx.fill()})}
+    for(var j=1;j<3;j++){[11,H-11].forEach(function(y){ctx.beginPath();ctx.arc(22+(W-44)*j/3,y,2.4,0,7);ctx.fill()})}
+    ctx.fillStyle='#050505';
+    [[22,22],[W-22,22],[22,H-22],[W-22,H-22]].forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],17,0,7);ctx.fill()});
+    [[22,H/2],[W-22,H/2]].forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],14,0,7);ctx.fill()});
+  }
+  function ball(p,col,a){
+    ctx.globalAlpha=a==null?1:a;
+    var g=ctx.createRadialGradient(p.x-3,p.y-3,1,p.x,p.y,R);g.addColorStop(0,'#fff');g.addColorStop(.25,col);g.addColorStop(1,shade(col));
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill();ctx.globalAlpha=1;
+  }
+  function shade(c){return c==='#f4f4f0'?'#b9b9b0':'#7d241f'}
+  function dash(a,b,col,w){ctx.strokeStyle=col;ctx.lineWidth=w||1.6;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([])}
+  function cap(txt){
+    ctx.font='bold 15px Trebuchet MS,Verdana,sans-serif';var w=ctx.measureText(txt).width+26;
+    ctx.fillStyle='rgba(0,0,0,.72)';rr(W/2-w/2,34,w,30,15);ctx.fill();
+    ctx.fillStyle='#F2D58F';ctx.textAlign='center';ctx.fillText(txt,W/2,54);ctx.textAlign='left';
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function inset(tip){
+    var cx=56,cy=H-70,r=26;
+    ctx.fillStyle='rgba(0,0,0,.55)';rr(cx-40,cy-r-22,80,r*2+46,10);ctx.fill();
+    ctx.fillStyle='#f4f4f0';ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.35)';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(cx,cy-r);ctx.lineTo(cx,cy+r);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#d23a2e';ctx.beginPath();ctx.arc(cx,cy-tip*r*.9,5,0,7);ctx.fill();
+    ctx.fillStyle='#F2D58F';ctx.font='bold 11px Trebuchet MS,sans-serif';ctx.textAlign='center';ctx.fillText('TIP HERE',cx,cy-r-8);ctx.textAlign='left';
+  }
+
+  function frame(tau,s){
+    var g=geom(s.ang),t0=s.t0||.3,tc=t0+.8;
+    table();
+    var contact=g.G; // centro da branca no contato
+    var cuePos,objPos=O,objA=1;
+    // pontos de contato / fantasma
+    if(s.ghost){
+      var a=Math.min(1,tau/.6);
+      ctx.globalAlpha=a;
+      dash(P,add(O,mul(g.d,-R)),'rgba(255,255,255,.55)',1.6);
+      ctx.fillStyle='#F2D58F';ctx.beginPath();ctx.arc(O.x-g.d.x*R,O.y-g.d.y*R,3,0,7);ctx.fill();
+      ctx.globalAlpha=Math.min(1,Math.max(0,(tau-.6)/.6));
+      ctx.strokeStyle='#F2D58F';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(g.G.x,g.G.y,R,0,7);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle='#F2D58F';ctx.font='bold 12px Trebuchet MS,sans-serif';ctx.fillText('ghost ball',g.G.x-70,g.G.y+4);
+      ctx.globalAlpha=1;
+    }
+    // bola 8 (objeto)
+    if(tau>=tc){var uo=eo((tau-tc)/1.0);objPos=V(O.x+(P.x-O.x)*uo,O.y+(P.y-O.y)*uo);if(uo>=1)objA=Math.max(0,1-(tau-tc-1.0)/.25)}
+    // trilha objeto
+    if(tau>=tc){dash(O,objPos,'rgba(214,172,90,.85)',1.8)}
+    // branca
+    var trail=[];
+    if(tau<t0){cuePos=g.C0}
+    else if(tau<tc){var u=ei((tau-t0)/.8);cuePos=V(g.C0.x+(g.G.x-g.C0.x)*u,g.C0.y+(g.G.y-g.C0.y)*u)}
+    else{var u2=eo((tau-tc)/1.25);cuePos=s.cue2(g,u2)}
+    // linha da branca
+    if(tau>=t0){var e1=tau<tc?cuePos:g.G;dash(g.C0,e1,'rgba(255,255,255,.55)',1.6)}
+    if(tau>=tc){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();var n=24,u2m=eo((tau-tc)/1.25);for(var i=0;i<=n;i++){var q=s.cue2(g,u2m*i/n);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y)}ctx.stroke();ctx.setLineDash([])}
+    // tangente e ângulo reto
+    if(s.tangent&&tau>=tc){
+      var al=Math.min(1,(tau-tc)/.4);ctx.globalAlpha=al*.9;
+      dash(add(g.G,mul(g.t,-60)),add(g.G,mul(g.t,140)),'rgba(242,213,143,.8)',1.2);
+      var a1=add(g.G,mul(g.d,16)),a2=add(g.G,mul(g.t,16)),a3=add(a1,mul(g.t,16));
+      ctx.strokeStyle='#F2D58F';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(a1.x,a1.y);ctx.lineTo(a3.x,a3.y);ctx.lineTo(a2.x,a2.y);ctx.stroke();
+      ctx.fillStyle='#F2D58F';ctx.font='bold 13px Trebuchet MS,sans-serif';var lp=add(g.G,add(mul(g.d,26),mul(g.t,26)));ctx.fillText('90°',lp.x,lp.y);
+      ctx.globalAlpha=1;
+    }
+    if(objA>0)ball(objPos,'#d23a2e',objA);
+    ball(cuePos,'#f4f4f0');
+    cap(s.cap);inset(s.tip);
+  }
+
+  function face(tau){
+    ctx.fillStyle='#0f1217';ctx.fillRect(0,0,W,H);
+    var cx=W/2,cy=235,r=112;
+    var g=ctx.createRadialGradient(cx-30,cy-30,5,cx,cy,r);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#bdbdb4');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=2;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(cx,cy-r);ctx.lineTo(cx,cy+r);ctx.stroke();ctx.setLineDash([]);
+    var steps=[[.4,-.62,'FOLLOW · above center'],[1.8,0,'CENTER'],[3.2,.55,'STOP · DRAW · below center']];
+    var cur=null;steps.forEach(function(s){if(tau>=s[0])cur=s});
+    if(cur){var y=cy+cur[1]*r*.9;ctx.fillStyle='#d23a2e';ctx.beginPath();ctx.arc(cx,y,11,0,7);ctx.fill();
+      ctx.font='bold 15px Trebuchet MS,sans-serif';var w=ctx.measureText(cur[2]).width+26;ctx.fillStyle='rgba(0,0,0,.7)';rr(cx-w/2,36,w,30,15);ctx.fill();ctx.fillStyle='#F2D58F';ctx.textAlign='center';ctx.fillText(cur[2],cx,56);ctx.textAlign='left'}
+    ctx.fillStyle='#A9A296';ctx.font='bold 14px Trebuchet MS,sans-serif';ctx.textAlign='center';
+    ctx.fillText('No side spin needed. Only the vertical line.',cx,H-40);ctx.textAlign='left';
+  }
+
+  function play(key){
+    cancelAnimationFrame(raf);cur=SC[key];setup();t0w=performance.now();
+    (function loop(now){
+      var tau=((now-t0w)/1000);var len=cur.face?5.2:4.8;tau=tau%len;
+      cur.face?face(tau):frame(tau,cur);raf=requestAnimationFrame(loop);
+    })(t0w);
+  }
+  function stop(){cancelAnimationFrame(raf)}
+
+  /* ======== quiz ======== */
+  var Q=[
+   {t:false,q:"What frustrates you most on the table?",
+    o:["The cue ball ends up in a bad spot","I keep missing cut shots","My draw never works","I never know which hit to use"],
+    ok:"Thanks. That is exactly what this quiz is about, and each one has a fix you can see."},
+   {t:true,q:"You are lined up straight-in and want the cue ball to stay right where it hits. Where do you hit it?",
+    o:["Slightly below center","Above center","Far below center"],c:0,v:'stop',
+    ok:"Right. Just below center, the cue ball slides with no spin at contact and freezes.",
+    no:"Slightly below center. Higher and it drifts forward; too low and it comes back.",
+    todo:["Tip about half a tip below the center of the cue ball.","Medium speed, smooth follow-through.","Adjust by half a tip, not more."]},
+   {t:true,q:"Same hit (slightly below center), but now it is a cut shot. Where does the cue ball go after contact?",
+    o:["Straight back at me","Off at a right angle (90°) to the object ball's path","Straight forward after the object ball"],c:1,v:'stun',
+    ok:"Exactly. A sliding cue ball leaves along the 90° tangent line, every time.",
+    no:"A sliding cue ball cannot freeze on a cut, so it glances off sideways, at 90° to the object ball's path.",
+    todo:["Find the line from the contact point to the pocket: that is where the object ball goes.","Make an L with thumb and index finger: index on that line, corner on the ghost ball.","Your thumb points where the cue ball travels."]},
+   {t:true,q:"You hit above center on a straight-in shot. What does the cue ball do?",
+    o:["Stops dead","Rolls forward after the object ball","Comes back toward me"],c:1,v:'follow',
+    ok:"Yes. Above center, the cue ball is already rolling forward at contact, so it follows.",
+    no:"Above center, the cue ball is rolling forward when it arrives, so it follows the object ball.",
+    todo:["About one tip above center, level cue, normal stroke.","Start with the cue ball one diamond behind the object ball.","Careful: with the object ball close to the pocket, follow is the hit that scratches."]},
+   {t:true,q:"Your draw shot will not come back. What is the fix?",
+    o:["Hit harder and harder","Hit about one tip below center and follow through smoothly","Hit the very bottom of the cue ball"],c:1,v:'draw',
+    ok:"Right. Draw comes from a low hit and a smooth follow-through, not from force.",
+    no:"Force is the usual mistake. Draw comes from about one tip below center and a smooth follow-through. At the very bottom the tip can slip.",
+    todo:["Chalk every shot.","Stay about one tip below center, not at the very bottom.","Follow through a full 6 inches past the cue ball."]},
+   {t:true,q:"True or false: you need side spin to control where the cue ball goes.",
+    o:["True","False"],c:1,v:'face',
+    ok:"False. The four basic hits all sit on the vertical line of the cue ball.",
+    no:"It is false. For the basics you only need the vertical line of the cue ball: above center, center or below.",
+    todo:["Stop, stun, follow and draw all sit on the vertical axis.","You only change where the tip touches the cue ball: above, center or below."]},
+   {t:true,q:"To send the object ball into the pocket, where does the center of the cue ball need to arrive?",
+    o:["At the center of the object ball","At the ghost ball: where a second ball would touch the contact point","Right next to the pocket"],c:1,v:'ghost',
+    ok:"Yes. Aim at the ghost, not at the ball.",
+    no:"Unless the shot is straight in, aiming at the object ball itself sends it too full: the classic undercut miss. Aim at the ghost ball.",
+    todo:["1. Pocket: pick the exact spot it should go through.","2. Contact point: a line from the pocket through the center of the object ball.","3. Ghost ball: picture a ball touching at the contact point. Aim the cue ball's center there."]},
+   {t:true,q:"On a cut shot you hit above center (follow). Where does the cue ball go?",
+    o:["Along the 90° line only, then it stops","It starts on the 90° line, then bends forward","Straight back at me"],c:1,v:'followcut',
+    ok:"Correct. The 90° tangent line is the starting line. Follow bends forward, draw bends back.",
+    no:"The 90° tangent line is the starting line for every cut. Follow bends forward from it, draw bends back.",
+    todo:["Stun stays on the line, follow bends forward, draw bends back.","Between a 3/4 and a 1/4 ball, a rolling cue ball ends up about 30° off your aim line."]}
+  ];
+  var i=0,score=0,answered=false;
+  var $=function(id){return document.getElementById(id)};
+  function ev(n,p){try{fbq('trackCustom',n,p||{})}catch(e){}}
+
+  $('go').onclick=function(){ev('QuizStart');$('s-start').classList.add('hide');$('top').classList.remove('hide');$('s-q').classList.remove('hide');show()};
+  function show(){
+    var q=Q[i];answered=false;stop();
+    $('qt').textContent=q.q;$('cnt').textContent=(i+1)+'/'+Q.length;$('barI').style.width=(i/Q.length*100)+'%';
+    $('after').classList.add('hide');$('vidbox').classList.add('hide');$('do').classList.add('hide');
+    $('next').textContent=(i==Q.length-1)?'See my result':'Next';
+    var h=$('opts');h.innerHTML='';
+    q.o.forEach(function(t,k){var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(k)};h.appendChild(b)});
+    window.scrollTo(0,0);
+  }
+  function pick(k){
+    if(answered)return;answered=true;
+    var q=Q[i],bs=$('opts').children,f=$('fb');
+    for(var j=0;j<bs.length;j++)bs[j].disabled=true;
+    if(q.t){
+      var right=(k===q.c);if(right)score++;
+      bs[k].classList.add(right?'ok':'no');if(!right)bs[q.c].classList.add('ok');
+      f.className='fb '+(right?'ok':'no');f.innerHTML='<b>'+(right?'Correct!':'Watch out')+'</b>'+(right?q.ok:q.no);
+    }else{bs[k].classList.add('sel');f.className='fb ok';f.innerHTML=q.ok}
+    $('after').classList.remove('hide');
+    if(q.v){$('vidbox').classList.remove('hide');play(q.v)}
+    if(q.todo){var l=$('dol');l.innerHTML='';q.todo.forEach(function(t){var li=document.createElement('li');li.textContent=t;l.appendChild(li)});$('do').classList.remove('hide')}
+    ev('QuizAnswer',{step:i+1,choice:k,right:q.t?(k===q.c):null});
+    setTimeout(function(){$('after').scrollIntoView({behavior:'smooth',block:'start'})},60);
+  }
+  $('rp').onclick=function(){if(Q[i].v)play(Q[i].v)};
+  $('next').onclick=function(){i++;if(i<Q.length){show();return}end()};
+  function end(){
+    stop();var max=0;Q.forEach(function(q){if(q.t)max++});
+    $('s-q').classList.add('hide');$('top').classList.add('hide');$('s-end').classList.remove('hide');
+    $('sc').textContent=score+' of '+max;
+    var t,b;
+    if(score>=max-1){t="You know your hits. Now keep them straight at the table";b="You understand how the cue ball behaves. What helps now is having all four hits and both angle rules on one visual map, so you do not have to remember them mid-game."}
+    else if(score>=4){t="Good base, but a few mistakes are costing you shots";b="You got several right. The ones you missed are the ones that leave the cue ball in the wrong place. A visual map shows each hit, and where the cue ball goes, at a glance."}
+    else{t="Normal: almost nobody learns this on day one";b="These are very common mistakes. The good news is you do not need theory: with a map that shows each hit and where the cue ball goes, you know what to try first."}
+    $('et').textContent=t;$('eb').textContent=b;$('barI').style.width='100%';
+    ev('QuizComplete',{score:score});window.scrollTo(0,0);
+  }
+  $('cta').addEventListener('click',function(){ev('QuizCTAClick',{score:score})});
+})();
+</script>
+</body>
+</html>
